@@ -1,44 +1,62 @@
 
-function goTo(id) {
-  document.querySelectorAll('.screen').forEach(screen => {
-    screen.classList.remove('active');
-  });
+document.addEventListener("DOMContentLoaded", function () {
 
-  document.getElementById(id).classList.add('active');
-}
+  window.goTo = function (id) {
+    document.querySelectorAll(".screen").forEach(function (screen) {
+      screen.classList.remove("active");
+    });
 
-function openLetter() {
-  const envelope = document.getElementById('envelope');
-  const hint = document.getElementById('hint');
-  const nextBtn = document.getElementById('nextBtn');
+    const target = document.getElementById(id);
 
-  envelope.classList.add('open');
-  hint.textContent = 'Read every word... ❤️';
-  nextBtn.classList.add('show');
-}
+    if (target) {
+      target.classList.add("active");
+    }
 
-function createHeart() {
-  const heart = document.createElement('div');
-  heart.className = 'heart';
-  heart.textContent = '❤️';
-  heart.style.left = Math.random() * 100 + 'vw';
-  document.body.appendChild(heart);
+    window.scrollTo(0, 0);
+  };
 
-  setTimeout(() => heart.remove(), 5000);
-}
+  window.showLetter = function () {
+    const closed = document.getElementById("letterClosed");
+    const opened = document.getElementById("letterOpened");
 
-setInterval(createHeart, 1000);
+    if (closed && opened) {
+      closed.style.display = "none";
+      opened.style.display = "block";
+    }
+  };
 
-function finalMessage() {
-  document.getElementById('finalText').textContent =
-    'Thank you for listening, Shrejal. I love you! ❤️🥺';
+  window.finalMessage = function () {
+    const message = document.getElementById("finalText");
 
-  for (let i = 0; i < 15; i++) {
-    setTimeout(createHeart, i * 150);
+    if (message) {
+      message.textContent =
+        "Thank you for listening, Shrejal. I love you! ❤️🥺";
+    }
+
+    for (let i = 0; i < 15; i++) {
+      setTimeout(createHeart, i * 150);
+    }
+  };
+
+  function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = ["❤️", "💕", "💗", "💖"][
+      Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 18) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function () {
+      heart.remove();
+    }, 5000);
   }
-}
+
+  setInterval(createHeart, 1200);
+
 });
-function showLetter() {
-  document.getElementById('letterClosed').style.display = 'none';
-  document.getElementById('letterOpened').classList.add('show');
-}
+
