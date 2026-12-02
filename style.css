@@ -233,3 +233,39 @@ button:active {
   .envelope.open .letter-paper { height: 360px; }
 }
 }
+
+.envelope {
+  position: relative;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.envelope .letter-paper {
+  z-index: 2;
+}
+
+.envelope .front {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.envelope .flap {
+  z-index: 5;
+  pointer-events: none;
+}
+
+.envelope .heart-seal {
+  z-index: 6;
+  pointer-events: none;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter-paper {
+  height: 390px;
+  bottom: 35px;
+  overflow-y: auto;
+  z-index: 7;
+}
