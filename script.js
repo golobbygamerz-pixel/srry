@@ -38,3 +38,7 @@ function finalMessage() {
   }
 }
 });
+function showLetter() {
+  document.getElementById('letterClosed').style.display = 'none';
+  document.getElementById('letterOpened').classList.add('show');
+}
