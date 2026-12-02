@@ -22,37 +22,34 @@
   </section>
 
   <!-- SCREEN 2 -->
-  <section class="screen" id="letter">
-    <h1>A letter for you 💗</h1>
-    <p class="desc">Tap the envelope to open it</p>
+  
+<section class="screen" id="letter">
+  <h1>A letter for you 💗</h1>
+  <p class="desc">A little apology from my heart</p>
 
-    <div class="envelope" id="envelope" onclick="openLetter()">
-      <div class="flap"></div>
-      <div class="letter-paper">
-        <div class="letter-content">
-          <h2>Sorry kuchu puchu 🥺❤️</h2>
+  <div id="letterClosed">
+    <div class="big-envelope">💌</div>
+    <button onclick="showLetter()">Open My Letter ❤️</button>
+  </div>
 
-          <p>
-            Mai trrko hurt krna ni chara tha.
-            Srry yr, gusse mai bol diya.
-            Free ni hu tere liye to pure din free hu.
-            Srry babu 💕
-          </p>
+  <div id="letterOpened" class="letter-card">
+    <h2>Sorry kuchu puchu 🥺❤️</h2>
 
-          <p>Srry Lazer 🫶🏻</p>
+    <p>
+      Mai trrko hurt krna ni chara tha.
+      Srry yr, gusse mai bol diya.
+      Free ni hu tere liye to pure din free hu.
+      Srry babu 💕
+    </p>
 
-          <h2>I love you ❤️</h2>
-        </div>
-      </div>
-      <div class="front"></div>
-      <div class="heart-seal">❤️</div>
-    </div>
+    <p>Srry Lazer 🫶🏻</p>
 
-    <p class="hint" id="hint">Tap to open 💌</p>
-    <button class="next-btn" id="nextBtn" onclick="goTo('final')">
-      One last thing... 💗
-    </button>
-  </section>
+    <h2>I love you ❤️</h2>
+
+    <button onclick="goTo('final')">One last thing... 💗</button>
+  </div>
+</section>
+
 
   <!-- SCREEN 3 -->
   <section class="screen" id="final">
