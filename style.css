@@ -269,3 +269,34 @@ button:active {
   overflow-y: auto;
   z-index: 7;
 }
+
+.big-envelope {
+  font-size: 110px;
+  margin: 25px;
+  animation: bounce 1.5s infinite;
+}
+
+.letter-card {
+  display: none;
+  width: 100%;
+  max-width: 340px;
+  padding: 25px 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px #c85b8325;
+  line-height: 1.9;
+  animation: appear .6s ease;
+}
+
+.letter-card h2 {
+  color: #bd4c79;
+  margin-bottom: 15px;
+}
+
+.letter-card p {
+  margin: 18px 0;
+}
+
+#letterOpened.show {
+  display: block;
+}
