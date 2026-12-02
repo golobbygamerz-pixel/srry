@@ -1,51 +1,49 @@
 
-// Smooth navigation
 function goTo(id) {
-  document.getElementById(id).scrollIntoView({
-    behavior: "smooth"
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
   });
+
+  document.getElementById(id).classList.add('active');
 }
 
-// Envelope animation
-const envelope = document.getElementById("envelope");
+function openLetter() {
+  const envelope = document.getElementById('envelope');
+  const hint = document.getElementById('hint');
+  const nextBtn = document.getElementById('nextBtn');
 
-envelope.addEventListener("click", () => {
-  const opened = envelope.querySelector(".envelope")
-    .classList.toggle("open");
+  envelope.classList.toggle('open');
 
-  document.getElementById("tapHint").textContent =
-    opened ? "A little letter from my heart ♡" :
-    "Tap the envelope to open it ♡";
-});
-
-// Floating hearts
-const heartsContainer = document.getElementById("hearts");
+  if (envelope.classList.contains('open')) {
+    hint.textContent = 'Read every word... ❤️';
+    nextBtn.classList.add('show');
+  } else {
+    hint.textContent = 'Tap to open 💌';
+    nextBtn.classList.remove('show');
+  }
+}
 
 function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = ['❤️', '💕', '💗', '💖'][Math.floor(Math.random() * 4)];
 
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (12 + Math.random() * 20) + "px";
-  heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (15 + Math.random() * 18) + 'px';
 
-  heartsContainer.appendChild(heart);
-  setTimeout(() => heart.remove(), 11000);
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
 }
 
-setInterval(createHeart, 900);
+setInterval(createHeart, 1000);
 
-// Final button
-const forgiveBtn = document.getElementById("forgiveBtn");
+function finalMessage() {
+  document.getElementById('finalText').textContent =
+    'Thank you for listening, Shrejal. I love you! ❤️🥺';
 
-forgiveBtn.addEventListener("click", () => {
-  document.getElementById("response").textContent =
-    "Sending you a thousand little hearts. Take your time, Shrejal. ❤️";
-
-  forgiveBtn.textContent = "A little love for you 💗";
-
-  for (let i = 0; i < 25; i++) {
-    setTimeout(createHeart, i * 100);
+  for (let i = 0; i < 15; i++) {
+    setTimeout(createHeart, i * 150);
   }
+}
 });
