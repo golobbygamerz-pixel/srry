@@ -12,25 +12,16 @@ function openLetter() {
   const hint = document.getElementById('hint');
   const nextBtn = document.getElementById('nextBtn');
 
-  envelope.classList.toggle('open');
-
-  if (envelope.classList.contains('open')) {
-    hint.textContent = 'Read every word... ❤️';
-    nextBtn.classList.add('show');
-  } else {
-    hint.textContent = 'Tap to open 💌';
-    nextBtn.classList.remove('show');
-  }
+  envelope.classList.add('open');
+  hint.textContent = 'Read every word... ❤️';
+  nextBtn.classList.add('show');
 }
 
 function createHeart() {
   const heart = document.createElement('div');
   heart.className = 'heart';
-  heart.textContent = ['❤️', '💕', '💗', '💖'][Math.floor(Math.random() * 4)];
-
+  heart.textContent = '❤️';
   heart.style.left = Math.random() * 100 + 'vw';
-  heart.style.fontSize = (15 + Math.random() * 18) + 'px';
-
   document.body.appendChild(heart);
 
   setTimeout(() => heart.remove(), 5000);
